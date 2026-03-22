@@ -8,7 +8,7 @@ interface User {
 	isActive: boolean;
 }
 
-function createUser(id: number, name: string, email: string): User {
+export function createUser(id: number, name: string, email: string): User {
 	return {
 		id,
 		name,
@@ -26,16 +26,16 @@ interface Book {
 	genre?: genretype;
 }
 
-function createBook(book: Book): Book {
+export function createBook(book: Book): Book {
 	return book;
 }
 
 type shapes = "circle" | "square";
 
-function calculateArea(shape: shapes, params: { radius: number }): number;
-function calculateArea(shape: shapes, params: { side: number }): number;
+export function calculateArea(shape: shapes, params: { radius: number }): number;
+export function calculateArea(shape: shapes, params: { side: number }): number;
 
-function calculateArea(shape: shapes, params: { radius?: number; side?: number }) : number
+export function calculateArea(shape: shapes, params: { radius?: number; side?: number }) : number
 {
     if (shape === "circle" && params.radius)
     {
@@ -54,7 +54,7 @@ console.log(calculateArea("square", { side: 5 }));
 
 
 type Status = "active" | "inactive" | "new";
-function getStatusColor(status: Status): string
+export function getStatusColor(status: Status): string
 {
     if (status === "active") return "green";
     if (status === "inactive") return "red";
@@ -66,14 +66,14 @@ type StringFormatter = (text: string, uppercase?: boolean) => string;
 
 
 
-const firstGlav: StringFormatter = (text, uppercase = false) => {
+export const firstGlav: StringFormatter = (text, uppercase = false) => {
     if (text.length === 0) return text;
 
     return text[0].toUpperCase() + text.slice(1);
 };
 
 
-const secondCut: StringFormatter = (text, uppercase = false) => {
+export const secondCut: StringFormatter = (text, uppercase = false) => {
     if (text.length === 0) return text;
     text = text.trim();
     return uppercase ? text.toUpperCase() : text;
@@ -86,28 +86,17 @@ console.log(secondCut(" second ",true));
 
 
 
-function getFirstElement<T>(arr: T[]): T | undefined {
+export function getFirstElement<T>(arr: T[]): T | undefined {
     if (arr === undefined) return undefined;
     return arr[0];
 }
 
-/*
-.Объявите тип функции StringFormatter.
 
-Он должен описывать функцию, которая принимает строку и необязательный параметр
-uppercase: boolean(по умолчанию false).
-
-Функция возвращает строку.
-
-Напишите две функции под этот тип: одна делает первую букву заглавной, а вторая
-обрезает пробелы по краям и, если uppercase is true, приводит всю строку к верхнему
-регистру.
-*/
 
 interface HasId {
     id: number;
 }
 
-function findById<T extends HasId>(items: T[], id: number): T | undefined {
+export function findById<T extends HasId>(items: T[], id: number): T | undefined {
     return items.find((item) => item.id === id);
 }
